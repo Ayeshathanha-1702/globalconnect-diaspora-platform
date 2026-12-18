@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>GlobalConnect – Your roots. Their future.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <style>
+        :root {
+            --g: #15803d;
+            --g2: #dcfce7;
+            --n: #0f2a4a;
+            --bg: #f7faf8;
+            --c: #fff;
+            --t: #16243a;
+            --m: #5b6b7e;
+            --b: #dde6e0
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root {
+                --g: #4ade80;
+                --g2: #12301f;
+                --n: #9cc2f0;
+                --bg: #0b1522;
+                --c: #12202f;
+                --t: #e6edf5;
+                --m: #93a4b8;
+                --b: #25364a
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--t)
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: #0f2a4a;
+            color: #fff;
+            z-index: 5
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            max-width: 1100px;
+            margin: auto;
+            flex-wrap: wrap
+        }
+
+        .logo {
+            margin-right: auto;
+            color: #fff;
+            text-decoration: none
+        }
+
+        .nav a.l {
+            color: #fff;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 14px
+        }
+
+        .nav a.l:hover,
+        .nav a.on {
+            background: #ffffff26
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 16px 14px 50px
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f2a4a, #14532d);
+            color: #fff;
+            border-radius: 16px;
+            padding: 30px 20px;
+            margin-bottom: 18px
+        }
+
+        .hero h1 {
+            margin: 4px 0 8px;
+            font-size: 30px;
+            line-height: 1.15
+        }
+
+        .hero p {
+            max-width: 560px;
+            opacity: .92
+        }
+
+        .tag {
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #86efac
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--g);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none
+        }
+
+        .btn.o {
+            background: transparent;
+            border: 1.5px solid currentColor;
+            color: var(--g)
+        }
+
+        .hero .btn.o {
+            color: #fff
+        }
+
+        .btn.n {
+            background: #0f2a4a;
+            color: #fff
+        }
+
+        .btn.r {
+            background: #b91c1c
+        }
+
+        .btn.s {
+            padding: 6px 10px;
+            font-size: 12px
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))
+        }
+
+        .card {
+            background: var(--c);
+            border: 1px solid var(--b);
+            border-radius: 14px;
+            padding: 16px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin: 14px 0
+        }
+
+        .stat b {
+            display: block;
+            font-size: 22px;
+            color: var(--g)
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: var(--m)
+        }
+
+        .bar {
+            height: 9px;
+            background: var(--g2);
+            border-radius: 9px;
+            overflow: hidden;
+            margin: 8px 0
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--g)
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: var(--g2);
+            color: var(--g)
+        }
+
+        .pill.p {
+            background: #fef3c7;
+            color: #92400e
+        }
+
+        .pill.x {
+            background: #fee2e2;
+            color: #991b1b
+        }
+
+        .pill.d {
+            background: #e0e7ff;
+            color: #3730a3
+        }
+
+        h2 {
+            color: var(--n);
+            margin: 22px 0 10px
+        }
+
+        h3 {
+            margin: 0 0 4px
+        }
+
+        .m {
+            color: var(--m);
+            font-size: 13px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--b);
+            border-radius: 9px;
+            background: var(--bg);
+            color: var(--t);
+            font: inherit;
+            margin: 4px 0 10px
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .row>* {
+            flex: 1;
+            min-width: 130px
+        }
+
+        .sc {
+            overflow-x: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 13px
+        }
+
+        td,
+        th {
+            padding: 8px;
+            border-bottom: 1px solid var(--b);
+            text-align: left;
+            white-space: nowrap
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 20px;
+            background: #0f2a4a;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            z-index: 20;
+            max-width: 90%
+        }
+
+        .warn {
+            background: #fef3c7;
+            color: #78350f;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            margin: 10px 0
+        }
+
+        .badge {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 1px 2px #0006;
+            border: 4px solid #fff8;
+            box-shadow: inset 0 0 12px #fff6, 0 4px 10px #0003;
+            margin: 6px 0
+        }
+
+        .Bronze {
+            background: linear-gradient(135deg, #e9a46a, #8c5224, #d98e55)
+        }
+
+        .Silver {
+            background: linear-gradient(135deg, #f1f5f9, #8a97a6, #d4dbe3)
+        }
+
+        .Gold {
+            background: linear-gradient(135deg, #fde68a, #b7791f, #f5c542)
+        }
+
+        .Premium {
+            background: linear-gradient(135deg, #7dd3fc, #1e3a8a, #a78bfa)
+        }
+
+        .cert {
+            border: 6px double var(--g);
+            background: var(--c);
+            padding: 26px 18px;
+            text-align: center;
+            border-radius: 6px
+        }
+
+        .cert h2 {
+            font-size: 26px;
+            margin: 6px 0
+        }
+
+        .q {
+            display: inline-grid;
+            grid-template-columns: repeat(9, 7px);
+            gap: 1px;
+            padding: 4px;
+            background: #fff;
+            margin-top: 8px
+        }
+
+        .q i {
+            width: 7px;
+            height: 7px;
+            background: #fff
+        }
+
+        .q i.k {
+            background: #0f2a4a
+        }
+
+        .tlw {
+            margin-top: 10px
+        }
+
+        .ts {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 6px 0;
+            color: var(--m)
+        }
+
+        .ts i {
+            flex: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--b);
+            color: var(--t);
+            font-style: normal;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .ts.on {
+            color: var(--t)
+        }
+
+        .ts.on i {
+            background: var(--g);
+            color: #fff
+        }
+
+        .ts small {
+            display: block;
+            color: var(--m)
+        }
+
+        @media print {
+
+            header,
+            .np {
+                display: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav" id="nav"></div>
+    </header>
+    <main id="app"></main>
+    <div id="toast"></div>
+    <script>
+        const KEY = 'gc_demo_v1', ADMIN = { email: 'admin@globalconnect.demo', pw: 'Admin@123', name: 'Demo Admin', role: 'admin', loc: 'India' };
+        const P0 = [
+            { id: 'p1', name: 'Rural School Development', cat: 'Education', loc: 'Karnataka, India', desc: 'Improve classrooms, learning materials and safe school facilities for rural students.', target: 10000000, raised: 6000100, status: 'verified', ben: 'Rural school students', people: 1200, docs: ['Registration certificate', 'Budget plan'], ups: ['Classroom renovation started'] },
+            { id: 'p2', name: 'Community Health Clinic', cat: 'Healthcare', loc: 'Tamil Nadu, India', desc: 'Expand access to primary care, check-ups and essential medical equipment.', target: 7500000, raised: 4350000, status: 'verified', ben: 'Village community', people: 3500, docs: ['Clinic licence', 'Equipment quotation'], ups: ['Equipment ordered'] },
+            { id: 'p3', name: 'Village Solar Microgrid', cat: 'Clean Energy', loc: 'Rajasthan, India', desc: 'Bring dependable renewable electricity to homes and community services.', target: 12500000, raised: 8125000, status: 'verified', ben: 'Households in 4 villages', people: 2000, docs: ['Panchayat approval', 'Engineering report'], ups: ['Panels installed in village 1'] },
+            { id: 'p4', name: 'Rural Road Connectivity', cat: 'Infrastructure', loc: 'Odisha, India', desc: 'All-weather road linking remote hamlets to markets and schools. (Sample project)', target: 9000000, raised: 2700000, status: 'verified', ben: 'Hamlet communities', people: 1800, docs: ['Survey report'], ups: [], sample: 1 },
+            { id: 'p5', name: 'Digital Learning Labs', cat: 'Education', loc: 'Kerala, India', desc: 'Computer labs for government schools. (Sample project awaiting approval)', target: 4000000, raised: 0, status: 'pending', ben: 'Govt school students', people: 900, docs: ['Proposal (under review)'], ups: [], sample: 1 }];
+        let S; try { S = JSON.parse(localStorage.getItem(KEY)) } catch (e) { }
+        if (!S) S = { users: [ADMIN], projects: P0, contribs: [], session: null };
+        const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } };
+        const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const inr = n => '₹' + Number(n).toLocaleString('en-IN'), me = () => S.users.find(u => u.email === S.session), isAdm = () => me() && me().role === 'admin';
+
+        /* ================= LANGUAGES ================= */
+        const LN = { en: 'English', ta: 'தமிழ்', hi: 'हिन्दी', te: 'తెలుగు', kn: 'ಕನ್ನಡ', ml: 'മലയാളം', bn: 'বাংলা', mr: 'मराठी', gu: 'ગુજરાતી', pa: 'ਪੰਜਾਬੀ', ur: 'اردو', es: 'Español', fr: 'Français' };
+        const D = {};
+        D.en = {
+            home: 'Home', projects: 'Projects', dashboard: 'Dashboard', impact: 'Impact', track: 'Track', verify: 'Verify', admin: 'Admin', login: 'Login', logout: 'Logout',
+            tagline: 'Your roots. Their future.', hero: 'Invest in your home country', herop: 'One touch can remove tears from many eyes. Back real, verified projects in education, healthcare, clean energy and infrastructure.',
+            explore: 'Explore projects', feat: 'Featured projects', donor: 'Donor recognition', above: 'and above',
+            s1: 'Projects listed', s2: 'Verified', s3: 'Raised (incl. sample data)', s4: 'People supported',
+            c_Education: 'Education', c_Healthcare: 'Healthcare', 'c_Clean Energy': 'Clean Energy', c_Infrastructure: 'Infrastructure',
+            allc: 'All categories', search: 'Search projects or locations', nomatch: 'No projects match.',
+            view: 'View →', back: '← Back', sample: 'Sample data', ver: '✔ Verified', pen: '⏳ Pending', rej: 'Rejected',
+            bart: '{p}% funded · {r} of {t} · {l} remaining',
+            ben: 'Beneficiaries', ppl: '{n} people supported', priv: 'Individual beneficiary details are private and visible to admins only.', upd: 'Updates', noupd: 'No updates yet.', docs: 'Verification documents', status: 'Status',
+            contribute: 'Contribute', demow: 'DEMO MODE: no real money moves. A live payment gateway needs a server backend and is not connected here.', amt: 'Amount (₹, min 100)', make: 'Make demo contribution', unappr: 'This project is not yet approved, so it cannot accept contributions.', pnf: 'Project not found.',
+            email: 'Email', pass: 'Password', create: 'Create account', fname: 'Full name', loc: 'Location', pass6: 'Password (min 6)', reg: 'Register', dadmin: 'Demo admin:', dnote: 'Demo only: accounts are stored in this browser. A production site needs secure authentication and a database.',
+            myprof: 'My profile', name: 'Name', photo: 'Profile photo', savep: 'Save profile',
+            wel: 'Welcome, {n}', total: 'Total contributed', first: 'Contribute ₹500+ to earn your first badge.', dwt: '{t} Donor', toN: '{a} to {t}', top: '🏆 Top level reached', hist: 'Transaction history',
+            date: 'Date', proj: 'Project', amount: 'Amount', type: 'Type', rcpt: 'Receipt', cert: 'Certificate', nocon: 'No contributions yet.',
+            t_Bronze: 'Bronze', t_Silver: 'Silver', t_Gold: 'Gold', t_Premium: 'Premium',
+            rtitle: 'Contribution Receipt', rid: 'Receipt', rtext: '{n} contributed <b>{a}</b> to <b>{p}</b>', demotx: 'DEMO TRANSACTION – not a real payment', print: 'Print / Save', nyours: 'Not found or not yours.',
+            ctitle: 'Certificate of Contribution', certs: 'This certifies that', ctext: 'contributed <b>{a}</b> to <b>{p}</b><br>on {d}', cid: 'Certificate ID', democ: 'DEMO CERTIFICATE', vat: 'Verify at the Verify page', pdf: 'Print / Save PDF', cna: 'Certificate unavailable.',
+            trk: 'Track contributions', sid: 'Search by contribution ID', trkn: 'Demo tracking: an admin advances each stage manually.', nomc: 'No matching contributions.',
+            st0: 'Contribution received', st1: 'Verified by admin', st2: 'Allocated to project', st3: 'Funds utilised', st4: 'Impact update shared',
+            vh: 'Verify a certificate', vtext: '✔ Valid (DEMO). {n} contributed {a} to {p} on {d}.', nf: 'No certificate found with that ID in this browser.',
+            ih: 'Impact report', iw: 'Figures include sample/demo data and are for demonstration only.', tf: 'Total funding', comp: 'Completed', pn: '{n} people', prep: 'Print / Save report',
+            ah: 'Admin dashboard', users: 'Users', pend: 'Pending', dc: 'Demo contributions', appr: 'Approve', rejb: 'Reject', del: 'Delete', addh: 'Add project', pname: 'Name', ptar: 'Target ₹', pdesc: 'Description', pben: 'Beneficiary community', addb: 'Add (starts as pending)', role: 'Role', tx: 'Transactions', donorc: 'Donor', stage: 'Stage', adv: 'Advance ▶', none: 'None yet.', denied: 'Access denied', aonly: 'Only authorised administrators can open this page.',
+            x1: 'Logged out', x2: 'Please log in first', x3: 'Invalid email or password', x4: 'Welcome back!', x5: 'Email already registered', x6: 'Account created', x7: 'Profile saved', x8: 'Photo updated', x9: 'Choose an image under 300 KB', x10: 'Please log in to contribute', x11: 'Invalid contribution', x12: 'Demo contribution recorded', x13: 'Moved to: {s}', x14: 'Already at final stage', x15: 'Project added as pending', x16: 'Something went wrong.', x17: 'Project approved', x18: 'Project rejected'
+        };
+        D.ta = {
+            home: 'முகப்பு', projects: 'திட்டங்கள்', dashboard: 'டாஷ்போர்டு', impact: 'தாக்கம்', track: 'கண்காணி', verify: 'சரிபார்', admin: 'நிர்வாகி', login: 'உள்நுழை', logout: 'வெளியேறு',
+            tagline: 'உங்கள் வேர்கள். அவர்களின் எதிர்காலம்.', hero: 'உங்கள் தாய்நாட்டில் முதலீடு செய்யுங்கள்', herop: 'ஒரு சிறு உதவி பலரின் கண்ணீரைத் துடைக்கும். கல்வி, சுகாதாரம், சுத்தமான ஆற்றல், உள்கட்டமைப்பு ஆகியவற்றில் சரிபார்க்கப்பட்ட திட்டங்களை ஆதரியுங்கள்.',
+            explore: 'திட்டங்களை ஆராயுங்கள்', feat: 'சிறப்புத் திட்டங்கள்', donor: 'நன்கொடையாளர் அங்கீகாரம்', above: 'மற்றும் அதற்கு மேல்',
+            s1: 'பட்டியலிட்ட திட்டங்கள்', s2: 'சரிபார்க்கப்பட்டவை', s3: 'திரட்டிய தொகை (மாதிரி தரவு உட்பட)', s4: 'பயனடைந்த மக்கள்',
+            c_Education: 'கல்வி', c_Healthcare: 'சுகாதாரம்', 'c_Clean Energy': 'சுத்தமான ஆற்றல்', c_Infrastructure: 'உள்கட்டமைப்பு',
+            allc: 'அனைத்து வகைகள்', search: 'திட்டங்கள் அல்லது இடங்களைத் தேடுங்கள்', nomatch: 'பொருந்தும் திட்டங்கள் இல்லை.',
+            view: 'பார்க்க →', back: '← பின்', sample: 'மாதிரி தரவு', ver: '✔ சரிபார்க்கப்பட்டது', pen: '⏳ நிலுவையில்', rej: 'நிராகரிக்கப்பட்டது',
+            bart: '{p}% திரட்டப்பட்டது · {t}-ல் {r} · {l} மீதம்',
+            ben: 'பயனாளிகள்', ppl: '{n} பேர் பயனடைகிறார்கள்', priv: 'தனிப்பட்ட பயனாளி விவரங்கள் ரகசியமானவை; நிர்வாகிகள் மட்டுமே பார்க்க முடியும்.', upd: 'புதுப்பிப்புகள்', noupd: 'இன்னும் புதுப்பிப்புகள் இல்லை.', docs: 'சரிபார்ப்பு ஆவணங்கள்', status: 'நிலை',
+            contribute: 'பங்களிக்கவும்', demow: 'டெமோ முறை: உண்மையான பணம் எதுவும் செல்லாது. நேரடி கட்டண வசதிக்கு சர்வர் பின்தளம் தேவை; இங்கு இணைக்கப்படவில்லை.', amt: 'தொகை (₹, குறைந்தபட்சம் 100)', make: 'டெமோ பங்களிப்பு செய்', unappr: 'இந்தத் திட்டம் இன்னும் அங்கீகரிக்கப்படவில்லை; எனவே பங்களிப்பு ஏற்க முடியாது.', pnf: 'திட்டம் கிடைக்கவில்லை.',
+            email: 'மின்னஞ்சல்', pass: 'கடவுச்சொல்', create: 'கணக்கை உருவாக்கு', fname: 'முழுப் பெயர்', loc: 'இடம்', pass6: 'கடவுச்சொல் (குறைந்தது 6)', reg: 'பதிவு செய்', dadmin: 'டெமோ நிர்வாகி:', dnote: 'டெமோ மட்டும்: கணக்குகள் இந்த உலாவியில் சேமிக்கப்படுகின்றன. உண்மையான தளத்திற்குப் பாதுகாப்பான உள்நுழைவும் தரவுத்தளமும் தேவை.',
+            myprof: 'என் சுயவிவரம்', name: 'பெயர்', photo: 'சுயவிவரப் படம்', savep: 'சுயவிவரத்தைச் சேமி',
+            wel: 'வரவேற்கிறோம், {n}', total: 'மொத்த பங்களிப்பு', first: 'முதல் பேட்ஜ் பெற ₹500+ பங்களிக்கவும்.', dwt: '{t} நன்கொடையாளர்', toN: '{t} நிலைக்கு {a} தேவை', top: '🏆 உயர்ந்த நிலை அடைந்துவிட்டீர்கள்', hist: 'பரிவர்த்தனை வரலாறு',
+            date: 'தேதி', proj: 'திட்டம்', amount: 'தொகை', type: 'வகை', rcpt: 'ரசீது', cert: 'சான்றிதழ்', nocon: 'இன்னும் பங்களிப்புகள் இல்லை.',
+            t_Bronze: 'வெண்கலம்', t_Silver: 'வெள்ளி', t_Gold: 'தங்கம்', t_Premium: 'பிரீமியம்',
+            rtitle: 'பங்களிப்பு ரசீது', rid: 'ரசீது', rtext: '{n} அவர்கள் <b>{p}</b> திட்டத்திற்கு <b>{a}</b> பங்களித்தார்.', demotx: 'டெமோ பரிவர்த்தனை – உண்மையான கட்டணம் அல்ல', print: 'அச்சிடு / சேமி', nyours: 'கிடைக்கவில்லை அல்லது உங்களுடையது அல்ல.',
+            ctitle: 'பங்களிப்புச் சான்றிதழ்', certs: 'இதன் மூலம் சான்றளிக்கப்படுவது', ctext: '{d} அன்று <b>{p}</b> திட்டத்திற்கு <b>{a}</b> பங்களித்தார்.', cid: 'சான்றிதழ் எண்', democ: 'டெமோ சான்றிதழ்', vat: '"சரிபார்" பக்கத்தில் சரிபார்க்கவும்', pdf: 'அச்சிடு / PDF ஆகச் சேமி', cna: 'சான்றிதழ் கிடைக்கவில்லை.',
+            trk: 'பங்களிப்புகளைக் கண்காணி', sid: 'பங்களிப்பு எண் மூலம் தேடுங்கள்', trkn: 'டெமோ கண்காணிப்பு: நிர்வாகி ஒவ்வொரு நிலையையும் கைமுறையாக மாற்றுவார்.', nomc: 'பொருந்தும் பங்களிப்புகள் இல்லை.',
+            st0: 'பங்களிப்பு பெறப்பட்டது', st1: 'நிர்வாகி சரிபார்த்தார்', st2: 'திட்டத்திற்கு ஒதுக்கப்பட்டது', st3: 'நிதி பயன்படுத்தப்பட்டது', st4: 'தாக்க அறிக்கை பகிரப்பட்டது',
+            vh: 'சான்றிதழைச் சரிபார்க்கவும்', vtext: '✔ செல்லுபடியாகும் (டெமோ). {n} அவர்கள் {d} அன்று {p} திட்டத்திற்கு {a} பங்களித்தார்.', nf: 'இந்த உலாவியில் அந்த எண்ணுடன் சான்றிதழ் இல்லை.',
+            ih: 'தாக்க அறிக்கை', iw: 'புள்ளிவிவரங்களில் மாதிரி/டெமோ தரவு உள்ளது; விளக்கத்திற்கு மட்டுமே.', tf: 'மொத்த நிதி', comp: 'நிறைவடைந்தவை', pn: '{n} பேர்', prep: 'அறிக்கையை அச்சிடு / சேமி',
+            ah: 'நிர்வாகி டாஷ்போர்டு', users: 'பயனர்கள்', pend: 'நிலுவையில்', dc: 'டெமோ பங்களிப்புகள்', appr: 'அங்கீகரி', rejb: 'நிராகரி', del: 'நீக்கு', addh: 'திட்டத்தைச் சேர்', pname: 'பெயர்', ptar: 'இலக்கு ₹', pdesc: 'விளக்கம்', pben: 'பயனாளி சமூகம்', addb: 'சேர் (நிலுவையில் தொடங்கும்)', role: 'பங்கு', tx: 'பரிவர்த்தனைகள்', donorc: 'நன்கொடையாளர்', stage: 'நிலை', adv: 'அடுத்த நிலை ▶', none: 'இன்னும் இல்லை.', denied: 'அணுகல் மறுக்கப்பட்டது', aonly: 'அதிகாரம் பெற்ற நிர்வாகிகள் மட்டுமே இந்தப் பக்கத்தைத் திறக்க முடியும்.',
+            x1: 'வெளியேறிவிட்டீர்கள்', x2: 'முதலில் உள்நுழையவும்', x3: 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு', x4: 'மீண்டும் வரவேற்கிறோம்!', x5: 'இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது', x6: 'கணக்கு உருவாக்கப்பட்டது', x7: 'சுயவிவரம் சேமிக்கப்பட்டது', x8: 'படம் புதுப்பிக்கப்பட்டது', x9: '300 KB க்குள் உள்ள படத்தைத் தேர்ந்தெடுக்கவும்', x10: 'பங்களிக்க உள்நுழையவும்', x11: 'தவறான பங்களிப்பு', x12: 'டெமோ பங்களிப்பு பதிவானது', x13: 'மாற்றப்பட்டது: {s}', x14: 'ஏற்கனவே இறுதி நிலையில் உள்ளது', x15: 'திட்டம் நிலுவையில் சேர்க்கப்பட்டது', x16: 'ஏதோ தவறு நேர்ந்தது.', x17: 'திட்டம் அங்கீகரிக்கப்பட்டது', x18: 'திட்டம் நிராகரிக்கப்பட்டது'
+        };
+        D.hi = {
+            home: 'होम', projects: 'परियोजनाएं', dashboard: 'डैशबोर्ड', impact: 'प्रभाव', track: 'ट्रैक', verify: 'सत्यापन', admin: 'एडमिन', login: 'लॉगिन', logout: 'लॉगआउट',
+            tagline: 'आपकी जड़ें। उनका भविष्य।', hero: 'अपने देश में निवेश करें', herop: 'आपका एक छोटा सा सहयोग कई आँखों के आँसू पोंछ सकता है। शिक्षा, स्वास्थ्य, स्वच्छ ऊर्जा और बुनियादी ढाँचे की सत्यापित परियोजनाओं का समर्थन करें।',
+            explore: 'परियोजनाएं देखें', feat: 'चुनिंदा परियोजनाएं', donor: 'दानदाता सम्मान', above: 'और उससे अधिक',
+            s1: 'सूचीबद्ध परियोजनाएं', s2: 'सत्यापित', s3: 'जुटाई गई राशि (नमूना डेटा सहित)', s4: 'लाभान्वित लोग',
+            c_Education: 'शिक्षा', c_Healthcare: 'स्वास्थ्य', 'c_Clean Energy': 'स्वच्छ ऊर्जा', c_Infrastructure: 'बुनियादी ढाँचा',
+            allc: 'सभी श्रेणियाँ', search: 'परियोजनाएं या स्थान खोजें', nomatch: 'कोई परियोजना नहीं मिली।',
+            view: 'देखें →', back: '← वापस', sample: 'नमूना डेटा', ver: '✔ सत्यापित', pen: '⏳ लंबित', rej: 'अस्वीकृत',
+            bart: '{p}% जुटाया · {t} में से {r} · {l} शेष',
+            ben: 'लाभार्थी', ppl: '{n} लोगों को सहायता', priv: 'व्यक्तिगत लाभार्थी विवरण निजी हैं और केवल एडमिन को दिखते हैं।', upd: 'अपडेट', noupd: 'अभी कोई अपडेट नहीं।', docs: 'सत्यापन दस्तावेज़', status: 'स्थिति',
+            contribute: 'योगदान दें', demow: 'डेमो मोड: कोई वास्तविक पैसा नहीं जाता। लाइव भुगतान के लिए सर्वर बैकएंड चाहिए, जो यहाँ जुड़ा नहीं है।', amt: 'राशि (₹, न्यूनतम 100)', make: 'डेमो योगदान करें', unappr: 'यह परियोजना अभी स्वीकृत नहीं है, इसलिए योगदान नहीं ले सकती।', pnf: 'परियोजना नहीं मिली।',
+            email: 'ईमेल', pass: 'पासवर्ड', create: 'खाता बनाएं', fname: 'पूरा नाम', loc: 'स्थान', pass6: 'पासवर्ड (कम से कम 6)', reg: 'रजिस्टर करें', dadmin: 'डेमो एडमिन:', dnote: 'केवल डेमो: खाते इसी ब्राउज़र में सहेजे जाते हैं। असली साइट के लिए सुरक्षित लॉगिन और डेटाबेस चाहिए।',
+            myprof: 'मेरी प्रोफ़ाइल', name: 'नाम', photo: 'प्रोफ़ाइल फ़ोटो', savep: 'प्रोफ़ाइल सहेजें',
+            wel: 'स्वागत है, {n}', total: 'कुल योगदान', first: 'पहला बैज पाने के लिए ₹500+ का योगदान दें।', dwt: '{t} दानदाता', toN: '{t} तक पहुँचने के लिए {a} और चाहिए', top: '🏆 सर्वोच्च स्तर प्राप्त', hist: 'लेनदेन इतिहास',
+            date: 'तारीख', proj: 'परियोजना', amount: 'राशि', type: 'प्रकार', rcpt: 'रसीद', cert: 'प्रमाणपत्र', nocon: 'अभी कोई योगदान नहीं।',
+            t_Bronze: 'कांस्य', t_Silver: 'रजत', t_Gold: 'स्वर्ण', t_Premium: 'प्रीमियम',
+            rtitle: 'योगदान रसीद', rid: 'रसीद', rtext: '{n} ने <b>{p}</b> में <b>{a}</b> का योगदान दिया।', demotx: 'डेमो लेनदेन – वास्तविक भुगतान नहीं', print: 'प्रिंट / सहेजें', nyours: 'नहीं मिला या आपका नहीं है।',
+            ctitle: 'योगदान प्रमाणपत्र', certs: 'यह प्रमाणित किया जाता है कि', ctext: 'ने {d} को <b>{p}</b> में <b>{a}</b> का योगदान दिया।', cid: 'प्रमाणपत्र आईडी', democ: 'डेमो प्रमाणपत्र', vat: 'सत्यापन पृष्ठ पर जाँचें', pdf: 'प्रिंट / PDF सहेजें', cna: 'प्रमाणपत्र उपलब्ध नहीं।',
+            trk: 'योगदान ट्रैक करें', sid: 'योगदान आईडी से खोजें', trkn: 'डेमो ट्रैकिंग: एडमिन हर चरण हाथ से आगे बढ़ाता है।', nomc: 'कोई मिलता-जुलता योगदान नहीं।',
+            st0: 'योगदान प्राप्त', st1: 'एडमिन द्वारा सत्यापित', st2: 'परियोजना को आवंटित', st3: 'धन उपयोग किया गया', st4: 'प्रभाव अपडेट साझा',
+            vh: 'प्रमाणपत्र सत्यापित करें', vtext: '✔ मान्य (डेमो)। {n} ने {d} को {p} में {a} का योगदान दिया।', nf: 'इस ब्राउज़र में इस आईडी का कोई प्रमाणपत्र नहीं मिला।',
+            ih: 'प्रभाव रिपोर्ट', iw: 'आँकड़ों में नमूना/डेमो डेटा शामिल है; केवल प्रदर्शन के लिए।', tf: 'कुल धनराशि', comp: 'पूर्ण', pn: '{n} लोग', prep: 'रिपोर्ट प्रिंट / सहेजें',
+            ah: 'एडमिन डैशबोर्ड', users: 'उपयोगकर्ता', pend: 'लंबित', dc: 'डेमो योगदान', appr: 'स्वीकृत करें', rejb: 'अस्वीकार करें', del: 'हटाएं', addh: 'परियोजना जोड़ें', pname: 'नाम', ptar: 'लक्ष्य ₹', pdesc: 'विवरण', pben: 'लाभार्थी समुदाय', addb: 'जोड़ें (लंबित से शुरू)', role: 'भूमिका', tx: 'लेनदेन', donorc: 'दानदाता', stage: 'चरण', adv: 'आगे बढ़ाएं ▶', none: 'अभी कोई नहीं।', denied: 'पहुँच अस्वीकृत', aonly: 'केवल अधिकृत एडमिन यह पृष्ठ खोल सकते हैं।',
+            x1: 'लॉगआउट हो गया', x2: 'पहले लॉगिन करें', x3: 'ईमेल या पासवर्ड गलत है', x4: 'वापसी पर स्वागत है!', x5: 'ईमेल पहले से पंजीकृत है', x6: 'खाता बन गया', x7: 'प्रोफ़ाइल सहेजी गई', x8: 'फ़ोटो अपडेट हुई', x9: '300 KB से छोटी छवि चुनें', x10: 'योगदान के लिए लॉगिन करें', x11: 'अमान्य योगदान', x12: 'डेमो योगदान दर्ज हुआ', x13: 'आगे बढ़ा: {s}', x14: 'पहले से अंतिम चरण पर है', x15: 'परियोजना लंबित के रूप में जोड़ी गई', x16: 'कुछ गलत हो गया।', x17: 'परियोजना स्वीकृत', x18: 'परियोजना अस्वीकृत'
+        };
+        /* Other languages: menu + main headings only (fallback to English for the rest) */
+        const K = ['home', 'projects', 'dashboard', 'impact', 'track', 'verify', 'login', 'logout', 'hero', 'explore', 'feat', 'contribute'];
+        const T = {
+            te: ['హోమ్', 'ప్రాజెక్టులు', 'డాష్‌బోర్డ్', 'ప్రభావం', 'ట్రాక్', 'ధృవీకరణ', 'లాగిన్', 'లాగ్అవుట్', 'మీ స్వదేశంలో పెట్టుబడి పెట్టండి', 'ప్రాజెక్టులను చూడండి', 'ప్రత్యేక ప్రాజెక్టులు', 'సహకరించండి'],
+            kn: ['ಮುಖಪುಟ', 'ಯೋಜನೆಗಳು', 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್', 'ಪರಿಣಾಮ', 'ಟ್ರ್ಯಾಕ್', 'ಪರಿಶೀಲನೆ', 'ಲಾಗಿನ್', 'ಲಾಗ್‌ಔಟ್', 'ನಿಮ್ಮ ತಾಯ್ನಾಡಿನಲ್ಲಿ ಹೂಡಿಕೆ ಮಾಡಿ', 'ಯೋಜನೆಗಳನ್ನು ನೋಡಿ', 'ವಿಶೇಷ ಯೋಜನೆಗಳು', 'ದೇಣಿಗೆ ನೀಡಿ'],
+            ml: ['ഹോം', 'പദ്ധതികൾ', 'ഡാഷ്ബോർഡ്', 'സ്വാധീനം', 'ട്രാക്ക്', 'പരിശോധന', 'ലോഗിൻ', 'ലോഗൗട്ട്', 'നിങ്ങളുടെ നാട്ടിൽ നിക്ഷേപിക്കൂ', 'പദ്ധതികൾ കാണുക', 'തിരഞ്ഞെടുത്ത പദ്ധതികൾ', 'സംഭാവന ചെയ്യുക'],
+            bn: ['হোম', 'প্রকল্প', 'ড্যাশবোর্ড', 'প্রভাব', 'ট্র্যাক', 'যাচাই', 'লগইন', 'লগআউট', 'আপনার মাতৃভূমিতে বিনিয়োগ করুন', 'প্রকল্প দেখুন', 'বিশেষ প্রকল্প', 'অবদান রাখুন'],
+            mr: ['मुख्यपृष्ठ', 'प्रकल्प', 'डॅशबोर्ड', 'प्रभाव', 'ट्रॅक', 'पडताळणी', 'लॉगिन', 'लॉगआउट', 'आपल्या मायभूमीत गुंतवणूक करा', 'प्रकल्प पहा', 'निवडक प्रकल्प', 'योगदान द्या'],
+            gu: ['હોમ', 'પ્રોજેક્ટ્સ', 'ડેશબોર્ડ', 'અસર', 'ટ્રેક', 'ચકાસણી', 'લૉગિન', 'લૉગઆઉટ', 'તમારા વતનમાં રોકાણ કરો', 'પ્રોજેક્ટ્સ જુઓ', 'ખાસ પ્રોજેક્ટ્સ', 'યોગદાન આપો'],
+            pa: ['ਹੋਮ', 'ਪ੍ਰੋਜੈਕਟ', 'ਡੈਸ਼ਬੋਰਡ', 'ਪ੍ਰਭਾਵ', 'ਟ੍ਰੈਕ', 'ਪੁਸ਼ਟੀ', 'ਲਾਗਇਨ', 'ਲਾਗਆਊਟ', 'ਆਪਣੇ ਵਤਨ ਵਿੱਚ ਨਿਵੇਸ਼ ਕਰੋ', 'ਪ੍ਰੋਜੈਕਟ ਵੇਖੋ', 'ਖਾਸ ਪ੍ਰੋਜੈਕਟ', 'ਯੋਗਦਾਨ ਪਾਓ'],
+            ur: ['ہوم', 'منصوبے', 'ڈیش بورڈ', 'اثر', 'ٹریک', 'تصدیق', 'لاگ ان', 'لاگ آؤٹ', 'اپنے وطن میں سرمایہ کاری کریں', 'منصوبے دیکھیں', 'نمایاں منصوبے', 'حصہ ڈالیں'],
+            es: ['Inicio', 'Proyectos', 'Panel', 'Impacto', 'Seguimiento', 'Verificar', 'Entrar', 'Salir', 'Invierte en tu país de origen', 'Explorar proyectos', 'Proyectos destacados', 'Contribuir'],
+            fr: ['Accueil', 'Projets', 'Tableau de bord', 'Impact', 'Suivi', 'Vérifier', 'Connexion', 'Déconnexion', "Investissez dans votre pays d'origine", 'Explorer les projets', 'Projets à la une', 'Contribuer']
+        };
+        for (const l in T) { D[l] = {}; K.forEach((k, i) => D[l][k] = T[l][i]) }
+        /* Project names / descriptions / beneficiaries: [name, description, beneficiary] */
+        const PT = {
+            ta: { p1: ['ஊரக பள்ளி மேம்பாடு', 'கிராமப்புற மாணவர்களுக்கான வகுப்பறைகள், கற்றல் பொருட்கள் மற்றும் பாதுகாப்பான பள்ளி வசதிகளை மேம்படுத்துதல்.', 'கிராமப்புறப் பள்ளி மாணவர்கள்'], p2: ['சமூக சுகாதார மையம்', 'முதன்மை சிகிச்சை, பரிசோதனைகள் மற்றும் அத்தியாவசிய மருத்துவ உபகரணங்களை எளிதாகக் கிடைக்கச் செய்தல்.', 'கிராம சமூகம்'], p3: ['கிராம சூரிய மின் தொகுப்பு', 'வீடுகள் மற்றும் சமூக சேவைகளுக்கு நம்பகமான புதுப்பிக்கத்தக்க மின்சாரத்தை வழங்குதல்.', '4 கிராமங்களின் குடும்பங்கள்'], p4: ['கிராமச் சாலை இணைப்பு', 'தொலைதூர குக்கிராமங்களை சந்தைகள் மற்றும் பள்ளிகளுடன் இணைக்கும் அனைத்து பருவ சாலை. (மாதிரி திட்டம்)', 'குக்கிராம சமூகங்கள்'], p5: ['டிஜிட்டல் கற்றல் ஆய்வகங்கள்', 'அரசுப் பள்ளிகளுக்கான கணினி ஆய்வகங்கள். (மாதிரி திட்டம் – ஒப்புதலுக்காகக் காத்திருக்கிறது)', 'அரசுப் பள்ளி மாணவர்கள்'] },
+            hi: { p1: ['ग्रामीण विद्यालय विकास', 'कक्षाओं, शिक्षण सामग्री और सुरक्षित विद्यालय सुविधाओं में सुधार।', 'ग्रामीण विद्यालय के छात्र'], p2: ['सामुदायिक स्वास्थ्य क्लिनिक', 'प्राथमिक देखभाल, जाँच और आवश्यक चिकित्सा उपकरणों तक पहुँच बढ़ाना।', 'गाँव का समुदाय'], p3: ['ग्राम सौर माइक्रोग्रिड', 'घरों और सामुदायिक सेवाओं तक भरोसेमंद नवीकरणीय बिजली पहुँचाना।', '4 गाँवों के परिवार'], p4: ['ग्रामीण सड़क संपर्क', 'दूरदराज़ बस्तियों को बाज़ार और स्कूलों से जोड़ने वाली हर मौसम की सड़क। (नमूना परियोजना)', 'बस्ती समुदाय'], p5: ['डिजिटल लर्निंग लैब', 'सरकारी स्कूलों के लिए कंप्यूटर लैब। (नमूना परियोजना, स्वीकृति की प्रतीक्षा में)', 'सरकारी स्कूल के छात्र'] }
+        };
+        const tr = k => (D[S.lang] && D[S.lang][k]) || D.en[k] || k;
+        const f = (k, o) => { let s = tr(k); for (const x in o) s = s.replace('{' + x + '}', o[x]); return s };
+        const tc = c => tr('c_' + c), tn = n => tr('t_' + n), sn = i => tr('st' + i), SK = { verified: 'ver', pending: 'pen', rejected: 'rej' };
+        const pf = (p, i) => { const a = (PT[S.lang] || {})[p.id]; return a ? a[i] : [p.name, p.desc, p.ben][i] };
+        const toast = m => { $('toast').innerHTML = '<div class="toast">' + esc(m) + '</div>'; setTimeout(() => $('toast').innerHTML = '', 3000) };
+        function LS() { return `<select aria-label="Language" onchange="setL(this.value)" style="width:auto;margin:0;padding:6px;font-size:13px">${Object.keys(LN).map(k => `<option value="${k}" ${(S.lang || 'en') == k ? 'selected' : ''}>🌐 ${LN[k]}</option>`).join('')}</select>` }
+        function setL(v) { S.lang = v; save(); route() }
+
+        /* ================= HELPERS ================= */
+        const tiers = [['Premium', 10000], ['Gold', 5000], ['Silver', 2000], ['Bronze', 500]];
+        const tier = t => { for (const [n, v] of tiers) if (t >= v) return n; return null };
+        const tot = e => S.contribs.filter(c => c.user === e && c.status === 'success').reduce((a, c) => a + c.amt, 0);
+        const pct = p => Math.min(100, Math.round(p.raised / p.target * 100));
+        function bar(p) { return `<div class="bar"><i style="width:${pct(p)}%"></i></div><div class="m">${f('bart', { p: pct(p), r: inr(p.raised), t: inr(p.target), l: inr(Math.max(0, p.target - p.raised)) })}</div>` }
+        function st(p) { return `<span class="pill ${p.status === 'pending' ? 'p' : p.status === 'rejected' ? 'x' : ''}">${tr(SK[p.status])}</span>` }
+        function pcard(p) { return `<div class="card"><span class="pill d">${tc(p.cat)}</span> ${st(p)}<h3 style="margin-top:8px">${esc(pf(p, 0))}</h3><div class="m">📍 ${esc(p.loc)}</div><p>${esc(pf(p, 1))}</p>${bar(p)}<a class="btn s" href="#project-${p.id}">${tr('view')}</a></div>` }
+        function nav() {
+            const r = (location.hash || '#home').slice(1).split('-')[0], u = me();
+            const L = ['home', 'projects', 'dashboard', 'impact', 'track', 'verify']; if (isAdm()) L.push('admin');
+            $('nav').innerHTML = '<a class="logo" href="#home"><img src="logo.jpg" alt="ODA Diaspora Bond – Turning India green, together" style="height:40px;display:block;border-radius:6px"></a>' + L.map(h => `<a class="l ${r == h ? 'on' : ''}" href="#${h}">${tr(h)}</a>`).join('') + (u ? `<a class="l" href="#account">👤 ${esc(u.name.split(' ')[0])}</a><a class="l" href="#" onclick="logout();return false">${tr('logout')}</a>` : '<a class="l" href="#login">' + tr('login') + '</a>') + LS()
+        }
+        function logout() { S.session = null; save(); location.hash = '#home'; toast(tr('x1')); route() }
+        function gate(adm) { if (!me()) { location.hash = '#login'; toast(tr('x2')); return 0 } if (adm && !isAdm()) { $('app').innerHTML = `<div class="card"><h2>🔒 ${tr('denied')}</h2><p>${tr('aonly')}</p></div>`; return 0 } return 1 }
+
+        /* ================= PAGES ================= */
+        const V = {
+            home() {
+                const v = S.projects.filter(p => p.status === 'verified'), raised = S.projects.reduce((a, p) => a + p.raised, 0);
+                return `<div class="hero"><div class="tag">${tr('tagline')}</div><h1>${tr('hero')}</h1><p>${tr('herop')}</p><a class="btn" href="#projects">${tr('explore')}</a> <a class="btn o" href="#dashboard">${tr('dashboard')}</a></div>
+<div class="stats"><div class="card stat"><b>${S.projects.length}</b><span>${tr('s1')}</span></div><div class="card stat"><b>${v.length}</b><span>${tr('s2')}</span></div><div class="card stat"><b>${inr(raised)}</b><span>${tr('s3')}</span></div><div class="card stat"><b>${v.reduce((a, p) => a + p.people, 0).toLocaleString('en-IN')}</b><span>${tr('s4')}</span></div></div>
+<h2>${tr('feat')}</h2><div class="grid">${v.slice(0, 3).map(pcard).join('')}</div>
+<h2>${tr('donor')}</h2><div class="grid">${tiers.slice().reverse().map(([n]) => `<div class="card"><div class="badge ${n}">${n[0]}</div><b>${tn(n)}</b><div class="m">${n == 'Premium' ? '₹10,000 ' + tr('above') : n == 'Bronze' ? '₹500–₹1,999' : n == 'Silver' ? '₹2,000–₹4,999' : '₹5,000–₹9,999'}</div></div>`).join('')}</div>`
+            },
+            projects() {
+                const q = (window._q || '').toLowerCase(), c = window._c || '';
+                const l = S.projects.filter(p => (!c || p.cat == c) && (p.name + p.loc + p.desc + pf(p, 0) + pf(p, 1)).toLowerCase().includes(q) && (p.status !== 'rejected' || isAdm()));
+                return `<h2>${tr('projects')}</h2><div class="row"><input id="q" placeholder="🔍 ${tr('search')}" value="${esc(window._q || '')}" oninput="window._q=this.value;rl()"><select onchange="window._c=this.value;rl()">${['', 'Education', 'Healthcare', 'Clean Energy', 'Infrastructure'].map(x => `<option value="${x}" ${x == c ? 'selected' : ''}>${x ? tc(x) : tr('allc')}</option>`).join('')}</select></div><div class="grid">${l.map(pcard).join('') || `<p class="m">${tr('nomatch')}</p>`}</div>`
+            },
+            project(id) {
+                const p = S.projects.find(x => x.id === id); if (!p) return `<p>${tr('pnf')}</p>`; const ok = p.status === 'verified';
+                return `<a href="#projects">${tr('back')}</a><div class="card" style="margin-top:8px"><span class="pill d">${tc(p.cat)}</span> ${st(p)} ${p.sample ? `<span class="pill p">${tr('sample')}</span>` : ''}<h2 style="margin:8px 0">${esc(pf(p, 0))}</h2><div class="m">📍 ${esc(p.loc)}</div><p>${esc(pf(p, 1))}</p>${bar(p)}</div>
+<div class="grid" style="margin-top:14px"><div class="card"><h3>${tr('ben')}</h3><p>${esc(pf(p, 2))} · ${f('ppl', { n: p.people.toLocaleString('en-IN') })}</p><div class="m">🔒 ${tr('priv')}</div><h3 style="margin-top:12px">${tr('upd')}</h3>${p.ups.map(u => '<p>• ' + esc(u) + '</p>').join('') || `<p class="m">${tr('noupd')}</p>`}</div>
+<div class="card"><h3>${tr('docs')}</h3>${p.docs.map(d => '<p>📄 ' + esc(d) + '</p>').join('')}<p class="m">${tr('status')}: ${tr(SK[p.status])}</p></div>
+<div class="card"><h3>${tr('contribute')}</h3>${ok ? `<div class="warn">${tr('demow')}</div><form onsubmit="return pay(event,'${p.id}')"><label>${tr('amt')}</label><input id="amt" type="number" min="100" max="1000000" value="500" required><button class="btn" style="width:100%">${tr('make')}</button></form>` : `<div class="warn">${tr('unappr')}</div>`}</div></div>`
+            },
+            login() {
+                return `<div class="grid"><div class="card"><h3>${tr('login')}</h3><form onsubmit="return login(event)"><label>${tr('email')}</label><input id="le" type="email" required><label>${tr('pass')}</label><input id="lp" type="password" required><button class="btn" style="width:100%">${tr('login')}</button></form><p class="m">${tr('dadmin')} ${ADMIN.email} / ${ADMIN.pw}</p></div>
+<div class="card"><h3>${tr('create')}</h3><form onsubmit="return reg(event)"><label>${tr('fname')}</label><input id="rn" required maxlength="60"><label>${tr('email')}</label><input id="re" type="email" required><label>${tr('loc')}</label><input id="rl" maxlength="60"><label>${tr('pass6')}</label><input id="rp" type="password" minlength="6" required><button class="btn n" style="width:100%">${tr('reg')}</button></form></div></div><div class="warn">${tr('dnote')}</div>`
+            },
+            account() { if (!gate()) return ''; const u = me(); return `<h2>${tr('myprof')}</h2><div class="card"><form onsubmit="return prof(event)"><div class="row"><div><label>${tr('name')}</label><input id="pn" value="${esc(u.name)}" required maxlength="60"></div><div><label>${tr('email')}</label><input value="${esc(u.email)}" disabled></div><div><label>${tr('loc')}</label><input id="pl" value="${esc(u.loc || '')}" maxlength="60"></div></div><label>${tr('photo')}</label><input type="file" accept="image/*" onchange="photo(this)"><button class="btn">${tr('savep')}</button></form></div>` },
+            dashboard() {
+                if (!gate()) return ''; const u = me(), t = tot(u.email), lv = tier(t), nx = [...tiers].reverse().find(x => t < x[1]), cs = S.contribs.filter(c => c.user === u.email);
+                return `<h2>${u.photo ? `<img src="${u.photo}" style="width:42px;height:42px;border-radius:50%;vertical-align:middle">` : '👤'} ${f('wel', { n: esc(u.name) })}</h2><div class="grid"><div class="card"><div class="m">${tr('total')}</div><b style="font-size:28px;color:var(--g)">${inr(t)}</b>${lv ? `<div class="badge ${lv}">${lv[0]}</div><b>${f('dwt', { t: tn(lv) })}</b>` : `<p class="m">${tr('first')}</p>`}${nx ? `<div class="bar"><i style="width:${Math.min(100, t / nx[1] * 100)}%"></i></div><div class="m">${f('toN', { a: inr(nx[1] - t), t: tn(nx[0]) })}</div>` : `<div class="m">${tr('top')}</div>`}</div></div>
+<h2>${tr('hist')}</h2><div class="card sc"><table><tr><th>${tr('date')}</th><th>${tr('proj')}</th><th>${tr('amount')}</th><th>${tr('type')}</th><th>${tr('rcpt')}</th><th>${tr('cert')}</th><th>${tr('status')}</th></tr>${cs.map(c => `<tr><td>${c.date}</td><td>${esc(c.pn)}</td><td>${inr(c.amt)}</td><td><span class="pill d">DEMO</span></td><td><a href="#receipt-${c.id}">${tr('view')}</a></td><td><a href="#cert-${c.id}">${tr('view')}</a></td><td><a href="#track-${c.id}">${sn(c.stage || 0)}</a></td></tr>`).join('') || `<tr><td colspan=7 class="m">${tr('nocon')}</td></tr>`}</table></div>`
+            },
+            receipt(id) { const c = S.contribs.find(x => x.id === id); if (!c || (c.user !== S.session && !isAdm())) return `<p>${tr('nyours')}</p>`; return `<div class="cert"><b>🌍 GlobalConnect</b><h2>${tr('rtitle')}</h2><p>${tr('rid')}: <b>${c.id}</b> · ${c.date}</p><p>${f('rtext', { n: esc(c.name), a: inr(c.amt), p: esc(c.pn) })}</p><span class="pill d">${tr('demotx')}</span></div><p class="np"><button class="btn" onclick="window.print()">${tr('print')}</button> <a href="#dashboard">${tr('back')}</a></p>` },
+            cert(id) {
+                const c = S.contribs.find(x => x.id === id); if (!c || c.status !== 'success' || (c.user !== S.session && !isAdm())) return `<p>${tr('cna')}</p>`;
+                let h = 0; for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const q = [...Array(81)].map((_, i) => `<i class="${(h >> (i % 24) ^ i * 7) & 1 ? 'k' : ''}"></i>`).join('');
+                return `<div class="cert"><b style="color:var(--n)">🌍 GlobalConnect</b><div class="tag" style="color:var(--g)">${tr('tagline')}</div><h2>${tr('ctitle')}</h2><p>${tr('certs')}</p><h2 style="color:var(--g)">${esc(c.name)}</h2><p>${f('ctext', { a: inr(c.amt), p: esc(c.pn), d: c.date })}</p><p class="m">${tr('cid')}: <b>${c.id}</b></p><span class="pill d">${tr('democ')}</span><br><div class="q">${q}</div><div class="m">${tr('vat')}</div></div><p class="np"><button class="btn" onclick="window.print()">${tr('pdf')}</button> <a href="#dashboard">${tr('back')}</a></p>`
+            },
+            track(a) { if (!gate()) return ''; const m = S.contribs.filter(c => isAdm() || c.user === S.session), l = a ? m.filter(c => c.id === a) : m; return `<h2>${tr('trk')}</h2><div class="card"><form onsubmit="return trk(event)"><label>${tr('sid')}</label><input id="tid" value="${esc(a)}" placeholder="GC-XXXXXX"><button class="btn">${tr('track')}</button></form></div><div class="warn">${tr('trkn')}</div>` + (l.map(tl).join('') || `<p class="m">${tr('nomc')}</p>`) },
+            verify() { return `<h2>${tr('vh')}</h2><div class="card"><form onsubmit="return ver(event)"><label>${tr('cid')}</label><input id="vid" placeholder="GC-XXXXXX" required><button class="btn">${tr('verify')}</button></form><div id="vr"></div></div>` },
+            impact() {
+                const cats = ['Education', 'Healthcare', 'Clean Energy', 'Infrastructure'], v = S.projects.filter(p => p.status === 'verified'), mx = Math.max(...cats.map(c => v.filter(p => p.cat == c).reduce((a, p) => a + p.raised, 0)), 1);
+                return `<h2>${tr('ih')}</h2><div class="warn">${tr('iw')}</div><div class="stats"><div class="card stat"><b>${inr(v.reduce((a, p) => a + p.raised, 0))}</b><span>${tr('tf')}</span></div><div class="card stat"><b>${v.filter(p => pct(p) >= 100).length}</b><span>${tr('comp')}</span></div><div class="card stat"><b>${v.reduce((a, p) => a + p.people, 0).toLocaleString('en-IN')}</b><span>${tr('ben')}</span></div></div><div class="card">${cats.map(c => { const l = v.filter(p => p.cat == c), s = l.reduce((a, p) => a + p.raised, 0); return `<div style="margin:10px 0"><b>${tc(c)}</b> <span class="m">${inr(s)} · ${f('pn', { n: l.reduce((a, p) => a + p.people, 0).toLocaleString('en-IN') })}</span><div class="bar"><i style="width:${s / mx * 100}%"></i></div></div>` }).join('')}</div><p class="np"><button class="btn n" onclick="window.print()">${tr('prep')}</button></p>`
+            },
+            admin() {
+                if (!gate(1)) return ''; const cs = S.contribs; return `<h2>${tr('ah')}</h2><div class="stats"><div class="card stat"><b>${S.users.length}</b><span>${tr('users')}</span></div><div class="card stat"><b>${S.projects.length}</b><span>${tr('projects')}</span></div><div class="card stat"><b>${S.projects.filter(p => p.status === 'pending').length}</b><span>${tr('pend')}</span></div><div class="card stat"><b>${inr(cs.reduce((a, c) => a + c.amt, 0))}</b><span>${tr('dc')}</span></div></div>
+<h2>${tr('projects')}</h2><div class="card sc"><table><tr><th>${tr('pname')}</th><th>${tr('status')}</th><th></th></tr>${S.projects.map(p => `<tr><td>${esc(pf(p, 0))}</td><td>${tr(SK[p.status])}</td><td><button class="btn s" onclick="setst('${p.id}','verified')">${tr('appr')}</button> <button class="btn s r" onclick="setst('${p.id}','rejected')">${tr('rejb')}</button> <button class="btn s n" onclick="del('${p.id}')">${tr('del')}</button></td></tr>`).join('')}</table></div>
+<h2>${tr('addh')}</h2><div class="card"><form onsubmit="return addp(event)"><div class="row"><input id="an" placeholder="${tr('pname')}" required maxlength="80"><select id="ac">${['Education', 'Healthcare', 'Clean Energy', 'Infrastructure'].map(x => `<option value="${x}">${tc(x)}</option>`).join('')}</select><input id="al" placeholder="${tr('loc')}" required maxlength="60"><input id="at" type="number" min="1000" placeholder="${tr('ptar')}" required></div><textarea id="ad" placeholder="${tr('pdesc')}" required maxlength="300"></textarea><input id="ab" placeholder="${tr('pben')}" required maxlength="80"><button class="btn">${tr('addb')}</button></form></div>
+<h2>${tr('users')}</h2><div class="card sc"><table><tr><th>${tr('name')}</th><th>${tr('email')}</th><th>${tr('role')}</th><th>${tr('total')}</th></tr>${S.users.map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${u.role || 'user'}</td><td>${inr(tot(u.email))}</td></tr>`).join('')}</table></div>
+<h2>${tr('tx')}</h2><div class="card sc"><table><tr><th>ID</th><th>${tr('date')}</th><th>${tr('donorc')}</th><th>${tr('proj')}</th><th>${tr('amount')}</th><th>${tr('type')}</th><th>${tr('stage')}</th></tr>${cs.map(c => `<tr><td>${c.id}</td><td>${c.date}</td><td>${esc(c.name)}</td><td>${esc(c.pn)}</td><td>${inr(c.amt)}</td><td>DEMO</td><td>${sn(c.stage || 0)} <button class="btn s" onclick="adv('${c.id}')">${tr('adv')}</button></td></tr>`).join('') || `<tr><td colspan=7 class="m">${tr('none')}</td></tr>`}</table></div>`
+            }
+        };
+
+        /* ================= ACTIONS ================= */
+        function route() {
+            document.documentElement.dir = S.lang === 'ur' ? 'rtl' : 'ltr'; document.documentElement.lang = S.lang || 'en'; nav(); const h = (location.hash || '#home').slice(1), i = h.indexOf('-'), r = i < 0 ? h : h.slice(0, i), a = i < 0 ? '' : h.slice(i + 1); let o;
+            try { o = (V[r] || V.home)(a) } catch (e) { o = `<p>${tr('x16')}</p>` } $('app').innerHTML = o; window.scrollTo(0, 0)
+        }
+        function rl() { const fid = document.activeElement && document.activeElement.id, p = document.activeElement && document.activeElement.selectionStart; route(); if (fid && $(fid)) { $(fid).focus(); try { $(fid).setSelectionRange(p, p) } catch (e) { } } }
+        const g = i => $(i).value.trim();
+        function login(e) { e.preventDefault(); const u = S.users.find(x => x.email === g('le').toLowerCase() && x.pw === $('lp').value); if (!u) { toast(tr('x3')); return false } S.session = u.email; save(); location.hash = u.role === 'admin' ? '#admin' : '#dashboard'; toast(tr('x4')); return false }
+        function reg(e) { e.preventDefault(); const em = g('re').toLowerCase(); if (S.users.some(x => x.email === em)) { toast(tr('x5')); return false } S.users.push({ name: g('rn'), email: em, loc: g('rl'), pw: $('rp').value, role: 'user' }); S.session = em; save(); location.hash = '#dashboard'; toast(tr('x6')); return false }
+        function prof(e) { e.preventDefault(); const u = me(); u.name = g('pn'); u.loc = g('pl'); save(); toast(tr('x7')); route(); return false }
+        function photo(el) { const fl = el.files[0]; if (!fl || fl.size > 300000) { toast(tr('x9')); return } const r = new FileReader(); r.onload = () => { me().photo = r.result; save(); toast(tr('x8')) }; r.readAsDataURL(fl) }
+        function pay(e, id) {
+            e.preventDefault(); if (!me()) { location.hash = '#login'; toast(tr('x10')); return false } const p = S.projects.find(x => x.id === id), a = Math.round(Number($('amt').value));
+            if (p.status !== 'verified' || !(a >= 100 && a <= 1000000)) { toast(tr('x11')); return false }
+            const d = new Date().toLocaleDateString('en-IN'), c = { id: 'GC-' + Math.random().toString(36).slice(2, 8).toUpperCase(), user: S.session, name: me().name, pid: id, pn: pf(p, 0), amt: a, date: d, status: 'success', demo: 1, stage: 0, log: { 0: d } };
+            S.contribs.push(c); p.raised += a; save(); location.hash = '#receipt-' + c.id; toast(tr('x12')); return false
+        }
+        function tl(c) { const s = c.stage || 0, lg = c.log || {}; return `<div class="card" style="margin-top:12px"><b>${c.id}</b> · ${esc(c.pn)} · ${inr(c.amt)} <span class="pill d">DEMO</span><div class="tlw">${[0, 1, 2, 3, 4].map(i => `<div class="ts ${i <= s ? 'on' : ''}"><i>${i <= s ? '✔' : i + 1}</i><span>${sn(i)}${lg[i] ? `<small>${lg[i]}</small>` : ''}</span></div>`).join('')}</div></div>` }
+        function adv(id) { if (!isAdm()) return; const c = S.contribs.find(x => x.id === id); if (!c || (c.stage || 0) >= 4) { toast(tr('x14')); return } c.stage = (c.stage || 0) + 1; c.log = c.log || {}; c.log[c.stage] = new Date().toLocaleDateString('en-IN'); save(); toast(f('x13', { s: sn(c.stage) })); route() }
+        function trk(e) { e.preventDefault(); location.hash = '#track-' + g('tid').toUpperCase(); return false }
+        function ver(e) { e.preventDefault(); const c = S.contribs.find(x => x.id === g('vid').toUpperCase()); $('vr').innerHTML = c ? `<div class="warn" style="background:var(--g2);color:var(--g)">${f('vtext', { n: esc(c.name), a: inr(c.amt), p: esc(c.pn), d: c.date })}</div>` : `<div class="warn">${tr('nf')}</div>`; return false }
+        function setst(id, s) { if (!isAdm()) return; S.projects.find(p => p.id === id).status = s; save(); toast(tr(s === 'verified' ? 'x17' : 'x18')); route() }
+        function del(id) { if (!isAdm()) return; S.projects = S.projects.filter(p => p.id !== id); save(); route() }
+        function addp(e) { e.preventDefault(); if (!isAdm()) return false; S.projects.push({ id: 'p' + Date.now(), name: g('an'), cat: $('ac').value, loc: g('al'), desc: g('ad'), target: Number($('at').value), raised: 0, status: 'pending', ben: g('ab'), people: 0, docs: ['—'], ups: [] }); save(); toast(tr('x15')); route(); return false }
+        addEventListener('hashchange', route); route();
+    </script>
+</body>
+
+</html>
